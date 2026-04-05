@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon The Pulse - Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mesh-background" id="bg-mesh"></div>
+    <div class="focus-overlay" id="focus-overlay"></div>
+    
+    <div class="app-container">
+        <!-- Top HUD -->
+        <header class="hud">
+            <div class="hud-stats">
+                <span class="label">HIGH SCORE</span>
+                <span class="value" id="high-score-display">0</span>
+            </div>
+            
+            <div class="hud-timer hidden" id="timer-wrapper">
+                <span class="timer-label">TIME</span>
+                <div class="timer-bar-bg">
+                    <div class="timer-bar-fill" id="timer-bar"></div>
+                </div>
+            </div>
+
+            <div class="hud-controls">
+                <button id="btn-music" class="icon-btn" title="Toggle Music">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="music-on" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                </button>
+                <button id="btn-settings" class="icon-btn" title="Settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-board glass-panel" id="game-board">
+            <div class="buttons-grid">
+                <div class="simon-btn green" data-color="green" data-sound="329.6"></div>
+                <div class="simon-btn red" data-color="red" data-sound="440.0"></div>
+                
+                <!-- Center Display Overlay -->
+                <div class="center-display glass-panel" id="center-display">
+                    <div class="stats-row">
+                        <span class="level-text">LVL <span id="level-display" class="highlight">0</span></span>
+                        <span class="combo-text">COMBO <span id="combo-display" class="highlight">x1</span></span>
+                    </div>
+                    <div class="score-container" id="score-display">0000</div>
+                    <div class="lives-container" id="lives-display"></div>
+                    <button id="btn-start" class="start-text hover-glow">START</button>
+                </div>
+
+                <div class="simon-btn yellow" data-color="yellow" data-sound="277.2"></div>
+                <div class="simon-btn blue" data-color="blue" data-sound="164.8"></div>
+            </div>
+        </main>
+
+        <!-- Modals -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <h2 class="neon-text red-neon" id="game-over-title">DEFEAT</h2>
+                
+                <div class="analytics-grid">
+                    <div class="analytic-item">
+                        <p class="label">SCORE</p>
+                        <p class="value" id="final-score">0</p>
+                    </div>
+                    <div class="analytic-item">
+                        <p class="label">LEVEL</p>
+                        <p class="value" id="final-level">0</p>
+                    </div>
+                    <div class="analytic-item">
+                        <p class="label">ACCURACY</p>
+                        <p class="value" id="final-accuracy">0%</p>
+                    </div>
+                    <div class="analytic-item">
+                        <p class="label">AVG REACTION</p>
+                        <p class="value" id="final-reaction">0ms</p>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button id="btn-share" class="glass-btn secondary-btn">SHARE</button>
+                    <button id="btn-retry" class="glass-btn action-btn">RETRY</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content glass-panel settings-content">
+                <h2 class="neon-text outline-neon">SETTINGS</h2>
+                
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <label class="label">DIFFICULTY</label>
+                        <p class="desc">Speeds up animations</p>
+                    </div>
+                    <select id="difficulty-select" class="glass-select">
+                        <option value="easy">EASY</option>
+                        <option value="normal" selected>NORMAL</option>
+                        <option value="hard">HARD</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <label class="label">STRICT MODE</label>
+                        <p class="desc">One mistake = Game Over</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="strict-mode-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <label class="label">TIMER MODE</label>
+                        <p class="desc">Limits time to input sequence</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="timer-mode-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <label class="label">FOCUS MODE</label>
+                        <p class="desc">Blurs background during memory phase</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="focus-mode-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <button id="btn-close-settings" class="glass-btn action-btn">CLOSE</button>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">Score copied to clipboard!</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
